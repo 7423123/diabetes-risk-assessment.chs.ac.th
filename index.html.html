@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>ระบบประเมินความเสี่ยงโรคเบาหวาน</title>
+
+<style>
+
+:root{
+    --primary:#0d6efd;
+    --primary-dark:#0a58ca;
+    --bg:#eef4fb;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --success:#198754;
+    --warning:#ff9800;
+    --danger:#dc3545;
+    --border:#d9e2ef;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Tahoma",sans-serif;
+}
+
+body{
+    background:linear-gradient(180deg,#eaf4ff,#f7fbff);
+    color:var(--text);
+}
+
+.topbar{
+    background:linear-gradient(135deg,#0d6efd,#36a3ff);
+    color:white;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.topbar h1{
+    font-size:38px;
+    margin-bottom:12px;
+}
+
+.topbar p{
+    font-size:18px;
+    opacity:.95;
+}
+
+.container{
+    width:95%;
+    max-width:1100px;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:24px;
+}
+
+.card{
+    background:var(--card);
+    border-radius:22px;
+    padding:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,.07);
+}
+
+.section-title{
+    font-size:24px;
+    color:var(--primary);
+    margin-bottom:22px;
+    font-weight:bold;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+label{
+    margin-bottom:8px;
+    font-size:17px;
+    font-weight:bold;
+}
+
+input,select{
+    border:2px solid var(--border);
+    border-radius:14px;
+    padding:14px;
+    font-size:17px;
+    transition:.2s;
+    background:#fff;
+}
+
+input:focus,
+select:focus{
+    border-color:var(--primary);
+    outline:none;
+    box-shadow:0 0 0 4px rgba(13,110,253,.12);
+}
+
+.helper{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:6px;
+}
+
+.live-box{
+    margin-top:18px;
+    background:#f5f9ff;
+    border:1px dashed #bfd8ff;
+    padding:18px;
+    border-radius:16px;
+}
+
+.live-box h3{
+    margin-bottom:10px;
+    color:var(--primary);
+}
+
+.status{
+    display:inline-block;
+    padding:7px 14px;
+    border-radius:50px;
+    font-weight:bold;
+    margin-top:10px;
+    font-size:15px;
+}
+
+.low{
+    background:#d8f5e4;
+    color:#146c43;
+}
+
+.medium{
+    background:#fff1d6;
+    color:#9a6700;
+}
+
+.high{
+    background:#ffd9dd;
+    color:#b42318;
+}
+
+button{
+    width:100%;
+    border:none;
+    border-radius:16px;
+    padding:17px;
+    background:linear-gradient(135deg,var(--primary),#2f9cff);
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.25s;
+    margin-top:10px;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    background:linear-gradient(135deg,var(--primary-dark),#198bff);
+}
+
+.result-box{
+    margin-top:24px;
+    display:none;
+}
+
+.score-circle{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.score-circle span{
+    font-size:46px;
+    line-height:1;
+}
+
+.result-title{
+    text-align:center;
+    margin-top:20px;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.result-desc{
+    margin-top:18px;
+    line-height:1.9;
+    font-size:17px;
+}
+
+.recommend{
+    margin-top:22px;
+    background:#f8fbff;
+    border-radius:18px;
+    padding:20px;
+}
+
+.recommend h3{
+    color:var(--primary);
+    margin-bottom:12px;
+}
+
+.recommend ul{
+    padding-left:20px;
+    line-height:2;
+}
+
+.info-card{
+    margin-bottom:20px;
+    border-radius:18px;
+    padding:22px;
+    background:#f9fcff;
+    border:1px solid #dbe9ff;
+}
+
+.info-card h3{
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+.info-card p{
+    line-height:1.9;
+}
+
+.warning-box{
+    margin-top:18px;
+    background:#fff4e5;
+    border-left:6px solid #ff9800;
+    padding:16px;
+    border-radius:12px;
+    line-height:1.8;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    color:#6b7280;
+}
+
+@media(max-width:900px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .topbar h1{
+        font-size:28px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <h1>ระบบประเมินความเสี่ยงโรคเบาหวาน</h1>
+    <p>วิเคราะห์ความเสี่ยงเบื้องต้น พร้อมคำแนะนำสุขภาพแบบเข้าใจง่าย</p>
+</div>
+
+<div class="container">
+
+    <!-- LEFT -->
+    <div class="card">
+
+        <div class="section-title">
+            กรอกข้อมูลสุขภาพ
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>อายุ</label>
+                <input type="number" id="age" placeholder="เช่น 45">
+                <div class="helper">อายุที่มากขึ้น เพิ่มโอกาสเกิดเบาหวาน</div>
+            </div>
+
+            <div class="form-group">
+                <label>เพศ</label>
+                <select id="gender">
+                    <option value="">เลือกเพศ</option>
+                    <option value="male">ชาย</option>
+                    <option value="female">หญิง</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>ค่าดัชนีมวลกาย (BMI)</label>
+                <input type="number" step="0.1" id="bmi" placeholder="เช่น 27.5">
+                <div class="helper">BMI มากกว่า 23 ถือว่าเริ่มเสี่ยง</div>
+            </div>
+
+            <div class="form-group">
+                <label>รอบเอว (เซนติเมตร)</label>
+                <input type="number" id="waist" placeholder="เช่น 92">
+                <div class="helper">รอบเอวมาก เสี่ยงไขมันสะสม</div>
+            </div>
+
+            <div class="form-group">
+                <label>ความดันโลหิต</label>
+                <select id="pressure">
+                    <option value="">เลือกสถานะ</option>
+                    <option value="normal">ปกติ</option>
+                    <option value="risk">เริ่มสูง</option>
+                    <option value="high">สูง</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>ประวัติญาติสายตรงเป็นเบาหวาน</label>
+                <select id="family">
+                    <option value="">เลือกข้อมูล</option>
+                    <option value="yes">มี</option>
+                    <option value="no">ไม่มี</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+
+                <div class="live-box">
+
+                    <h3>สรุปสุขภาพเบื้องต้น</h3>
+
+                    <div id="liveText">
+                        กรุณากรอกข้อมูลเพื่อวิเคราะห์ความเสี่ยง
+                    </div>
+
+                    <div id="liveStatus"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button onclick="calculateRisk()">
+            วิเคราะห์ความเสี่ยง
+        </button>
+
+        <div class="result-box" id="resultBox">
+
+            <div class="score-circle" id="scoreCircle">
+                <div>คะแนน</div>
+                <span id="scoreNum">0</span>
+            </div>
+
+            <div class="result-title" id="resultTitle">
+                ความเสี่ยงต่ำ
+            </div>
+
+            <div class="result-desc" id="resultDesc"></div>
+
+            <div class="recommend">
+                <h3>คำแนะนำเฉพาะบุคคล</h3>
+                <ul id="recommendList"></ul>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+
+        <div class="info-card">
+            <h3>โรคเบาหวานคืออะไร?</h3>
+            <p>
+                โรคเบาหวาน คือ ภาวะที่ระดับน้ำตาลในเลือดสูงกว่าปกติ
+                เกิดจากร่างกายสร้างอินซูลินไม่เพียงพอ หรือใช้อินซูลินได้ไม่ดี
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>สัญญาณที่ควรระวัง</h3>
+            <p>
+                ปัสสาวะบ่อย หิวน้ำบ่อย เหนื่อยง่าย น้ำหนักลด
+                แผลหายช้า ชาปลายมือปลายเท้า
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>วิธีลดความเสี่ยง</h3>
+            <p>
+                ลดหวาน ลดน้ำอัดลม ออกกำลังกายสม่ำเสมอ
+                นอนให้เพียงพอ และตรวจสุขภาพทุกปี
+            </p>
+        </div>
+
+        <div class="warning-box">
+            แบบประเมินนี้เป็นเพียงการคัดกรองเบื้องต้น
+            ไม่สามารถใช้แทนการวินิจฉัยจากแพทย์ได้
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    ระบบประเมินสุขภาพเบื้องต้น | Diabetes Risk Assessment
+</footer>
+
+<script>
+
+const inputs = document.querySelectorAll("input, select");
+
+inputs.forEach(item=>{
+    item.addEventListener("input", previewRisk);
+});
+
+function previewRisk(){
+
+    let score = smartScore();
+
+    let text = document.getElementById("liveText");
+    let status = document.getElementById("liveStatus");
+
+    if(score <= 4){
+
+        text.innerHTML =
+        "ข้อมูลเบื้องต้นอยู่ในเกณฑ์ค่อนข้างดี ควรรักษาพฤติกรรมสุขภาพต่อไป";
+
+        status.innerHTML =
+        '<div class="status low">ความเสี่ยงต่ำ</div>';
+
+    }else if(score <= 8){
+
+        text.innerHTML =
+        "เริ่มมีปัจจัยเสี่ยง ควรลดอาหารหวานและเพิ่มการออกกำลังกาย";
+
+        status.innerHTML =
+        '<div class="status medium">ความเสี่ยงปานกลาง</div>';
+
+    }else{
+
+        text.innerHTML =
+        "พบหลายปัจจัยเสี่ยง ควรตรวจระดับน้ำตาลในเลือด";
+
+        status.innerHTML =
+        '<div class="status high">ความเสี่ยงสูง</div>';
+    }
+}
+
+function smartScore(){
+
+    let age = parseInt(document.getElementById("age").value) || 0;
+    let bmi = parseFloat(document.getElementById("bmi").value) || 0;
+    let waist = parseInt(document.getElementById("waist").value) || 0;
+
+    let pressure =
+    document.getElementById("pressure").value;
+
+    let family =
+    document.getElementById("family").value;
+
+    let gender =
+    document.getElementById("gender").value;
+
+    let score = 0;
+
+    // อายุ
+    if(age >= 35) score += 2;
+    if(age >= 45) score += 2;
+    if(age >= 60) score += 2;
+
+    // BMI
+    if(bmi >= 23) score += 2;
+    if(bmi >= 27.5) score += 3;
+
+    // รอบเอว
+    if(gender === "male" && waist >= 90){
+        score += 3;
+    }
+
+    if(gender === "female" && waist >= 80){
+        score += 3;
+    }
+
+    // ความดัน
+    if(pressure === "risk") score += 2;
+    if(pressure === "high") score += 4;
+
+    // พันธุกรรม
+    if(family === "yes") score += 4;
+
+    return score;
+}
+
+function calculateRisk(){
+
+    let score = smartScore();
+
+    let resultBox =
+    document.getElementById("resultBox");
+
+    let scoreNum =
+    document.getElementById("scoreNum");
+
+    let scoreCircle =
+    document.getElementById("scoreCircle");
+
+    let resultTitle =
+    document.getElementById("resultTitle");
+
+    let resultDesc =
+    document.getElementById("resultDesc");
+
+    let recommendList =
+    document.getElementById("recommendList");
+
+    resultBox.style.display = "block";
+
+    scoreNum.innerHTML = score;
+
+    let recommends = [];
+
+    if(score <= 4){
+
+        scoreCircle.style.background =
+        "linear-gradient(135deg,#20c997,#198754)";
+
+        resultTitle.innerHTML = "ความเสี่ยงต่ำ";
+
+        resultDesc.innerHTML =
+        "สุขภาพโดยรวมอยู่ในเกณฑ์ค่อนข้างดี ยังมีความเสี่ยงต่ำต่อโรคเบาหวาน แต่ควรรักษาพฤติกรรมที่ดีต่อสุขภาพอย่างต่อเนื่อง";
+
+        recommends = [
+            "ควบคุมน้ำหนักให้อยู่ในเกณฑ์ปกติ",
+            "ออกกำลังกายอย่างน้อย 150 นาทีต่อสัปดาห์",
+            "ลดน้ำหวานและอาหารไขมันสูง",
+            "ตรวจสุขภาพปีละครั้ง"
+        ];
+
+    }else if(score <= 9){
+
+        scoreCircle.style.background =
+        "linear-gradient(135deg,#ffb703,#fb8500)";
+
+        resultTitle.innerHTML = "ความเสี่ยงปานกลาง";
+
+        resultDesc.innerHTML =
+        "เริ่มมีหลายปัจจัยที่เพิ่มโอกาสเกิดโรคเบาหวาน ควรปรับพฤติกรรมสุขภาพและติดตามระดับน้ำตาล";
+
+        recommends = [
+            "ลดชาเย็น น้ำอัดลม และของหวาน",
+            "เดินเร็วหรือออกกำลังกายทุกวัน",
+            "ควบคุมรอบเอวและน้ำหนัก",
+            "ควรตรวจน้ำตาลปลายนิ้วหรือพบแพทย์"
+        ];
+
+    }else{
+
+        scoreCircle.style.background =
+        "linear-gradient(135deg,#ef233c,#b5172f)";
+
+        resultTitle.innerHTML = "ความเสี่ยงสูง";
+
+        resultDesc.innerHTML =
+        "พบหลายปัจจัยที่สัมพันธ์กับโรคเบาหวาน มีโอกาสเสี่ยงสูง ควรเข้ารับการตรวจเพิ่มเติมจากบุคลากรทางการแพทย์";
+
+        recommends = [
+            "ควรตรวจระดับน้ำตาลในเลือด",
+            "ลดอาหารหวานและแป้งขัดสีทันที",
+            "ควบคุมความดันโลหิต",
+            "ออกกำลังกายสม่ำเสมอ",
+            "ปรึกษาแพทย์หรือโรงพยาบาลใกล้บ้าน"
+        ];
+    }
+
+    recommendList.innerHTML = "";
+
+    recommends.forEach(item=>{
+
+        let li = document.createElement("li");
+        li.innerHTML = item;
+        recommendList.appendChild(li);
+
+    });
+
+    resultBox.scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>
